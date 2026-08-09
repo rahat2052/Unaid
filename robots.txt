@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://uniaid-sunamganj.vercel.app/sitemap.xml
