@@ -5,6 +5,31 @@
 (function () {
   "use strict";
 
+  /* ---------- Reveal on scroll (runs FIRST so content never stays hidden) ---------- */
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  }
+  /* Safety net: even if observer/JS hiccups, never leave content invisible */
+  setTimeout(function () {
+    document.querySelectorAll(".reveal:not(.in)").forEach(function (el) {
+      el.classList.add("in");
+    });
+  }, 2200);
+
   /* ---------- Preloader ---------- */
   const preloader = document.getElementById("preloader");
   if (preloader) {
@@ -115,24 +140,7 @@
     }
   });
 
-  /* ---------- Reveal on scroll ---------- */
-  const revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("in"); });
-  }
+  /* ---------- Reveal on scroll (duplicate removed — runs at top) ---------- */
 
   /* ---------- Counter animation ---------- */
   function animateCounter(el) {
@@ -291,15 +299,19 @@
       e.preventDefault();
 
       const name = (document.getElementById("fName")?.value || "").trim();
-      const phone = (document.getElementById("fPhone")?.value || "").trim();
+      const rawPhone = (document.getElementById("fPhone")?.value || "").trim();
       const course = (document.getElementById("fCourse")?.value || "").trim();
       const cls = (document.getElementById("fClass")?.value || "").trim();
       const msg = (document.getElementById("fMsg")?.value || "").trim();
 
-      if (!name || !phone) {
+      if (!name || !rawPhone) {
         alert("অনুগ্রহ করে নাম ও মোবাইল নম্বরটি দিন।");
         return;
       }
+      /* normalize: +88018... -> 018..., strip spaces/dashes */
+      let phone = rawPhone.replace(/[\s\-()]/g, "");
+      if (phone.startsWith("+880")) phone = "0" + phone.slice(4);
+      else if (phone.startsWith("880")) phone = "0" + phone.slice(3);
       if (!/^01[0-9]{9}$/.test(phone)) {
         alert("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 01823079174)।");
         return;

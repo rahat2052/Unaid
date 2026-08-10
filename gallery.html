@@ -1350,6 +1350,70 @@ p, li, td { overflow-wrap: break-word; }
   .mobile-bar { display: grid; }
 }
 
+/* ============================================================
+   v6 — Mobile friendly + bug fixes
+   ============================================================ */
+
+/* ---------- Inputs never overflow ---------- */
+input, select, textarea { max-width: 100%; }
+
+/* ---------- Compact header on small screens ---------- */
+@media (max-width: 640px) {
+  .header-inner { min-height: 58px; }
+  .brand-logo { width: 38px; height: 38px; border-radius: 10px; }
+  .brand-name { font-size: 18px; }
+}
+@media (max-width: 360px) {
+  .brand-tag { display: none; }          /* avoid overflow on tiny screens */
+  .brand-name { font-size: 17px; }
+}
+
+/* ---------- Images shorter on mobile (faster scroll) ---------- */
+@media (max-width: 640px) {
+  .split-img img { max-height: 300px; width: 100%; object-fit: cover; }
+  .split-img .img-badge { padding: 8px 12px; font-size: 12.5px; bottom: 12px; left: 12px; }
+}
+
+/* ---------- Gallery captions smaller ---------- */
+@media (max-width: 640px) {
+  .gallery-item .gallery-cap { font-size: 13px; padding: 26px 12px 10px; }
+}
+
+/* ---------- Hero chips: two-per-row on mobile ---------- */
+@media (min-width: 481px) and (max-width: 640px) {
+  .hero-chip { flex: 1 1 calc(50% - 8px); justify-content: center; }
+}
+
+/* ---------- Testimonial quote mark smaller on mobile ---------- */
+@media (max-width: 640px) {
+  .testi-quote::before { font-size: 1.9em; }
+}
+
+/* ---------- AI widget: safe-area + compact on mobile ---------- */
+@media (max-width: 640px) {
+  .ai-widget { bottom: calc(100px + env(safe-area-inset-bottom)); }
+  .ai-inputbar { padding: 8px 10px; }
+  .ai-inputbar input { padding: 10px 14px; font-size: 16px; }
+  .ai-send { width: 42px; height: 42px; }
+}
+
+/* ---------- Fix: map taller on landscape phones ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .map-wrap iframe { height: 220px; }
+}
+
+/* ---------- Fix: floating stack never covers mobile bar ---------- */
+@media (max-width: 640px) {
+  .floating { gap: 10px; }
+  .fab { width: 54px; height: 54px; }
+  .fab svg { width: 24px; height: 24px; }
+}
+
+/* ---------- Fix: footer bottom padding for mobile bar + safe area ---------- */
+@media (max-width: 640px) {
+  .footer-bottom { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
@@ -1647,6 +1711,31 @@ setTimeout(function () {
 (function () {
   "use strict";
 
+  /* ---------- Reveal on scroll (runs FIRST so content never stays hidden) ---------- */
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  }
+  /* Safety net: even if observer/JS hiccups, never leave content invisible */
+  setTimeout(function () {
+    document.querySelectorAll(".reveal:not(.in)").forEach(function (el) {
+      el.classList.add("in");
+    });
+  }, 2200);
+
   /* ---------- Preloader ---------- */
   const preloader = document.getElementById("preloader");
   if (preloader) {
@@ -1757,24 +1846,7 @@ setTimeout(function () {
     }
   });
 
-  /* ---------- Reveal on scroll ---------- */
-  const revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("in"); });
-  }
+  /* ---------- Reveal on scroll (duplicate removed — runs at top) ---------- */
 
   /* ---------- Counter animation ---------- */
   function animateCounter(el) {
@@ -1933,15 +2005,19 @@ setTimeout(function () {
       e.preventDefault();
 
       const name = (document.getElementById("fName")?.value || "").trim();
-      const phone = (document.getElementById("fPhone")?.value || "").trim();
+      const rawPhone = (document.getElementById("fPhone")?.value || "").trim();
       const course = (document.getElementById("fCourse")?.value || "").trim();
       const cls = (document.getElementById("fClass")?.value || "").trim();
       const msg = (document.getElementById("fMsg")?.value || "").trim();
 
-      if (!name || !phone) {
+      if (!name || !rawPhone) {
         alert("অনুগ্রহ করে নাম ও মোবাইল নম্বরটি দিন।");
         return;
       }
+      /* normalize: +88018... -> 018..., strip spaces/dashes */
+      let phone = rawPhone.replace(/[\s\-()]/g, "");
+      if (phone.startsWith("+880")) phone = "0" + phone.slice(4);
+      else if (phone.startsWith("880")) phone = "0" + phone.slice(3);
       if (!/^01[0-9]{9}$/.test(phone)) {
         alert("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 01823079174)।");
         return;
