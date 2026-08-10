@@ -819,3 +819,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ---------- v2 fixes ---------- */
 .testi-prev svg { transform: rotate(180deg); }
 .hero-wave { margin-bottom: -1px; }
+
+/* ---------- Footer credit ---------- */
+.footer-bottom .credit { margin-top: 6px; font-size: 13px; color: #aebcdf; }
+.footer-bottom .credit a { color: #fde68a; }
+.footer-bottom .credit a:hover { text-decoration: underline; }
+.footer-bottom .credit .heart { color: #f87171; }
