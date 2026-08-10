@@ -90,7 +90,7 @@ def head(title, desc, canonical, og_image="images/og-image.jpg"):
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="keywords" content="UniAid Coaching Center Sunamganj, UniAid Sunamganj Branch, UniAid Sunamganj, Coaching Center Sunamganj, Sunamganj Coaching Center, UniAid ভর্তি, বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি সুনামগঞ্জ, D.S Road Sunamganj">
@@ -131,11 +131,11 @@ def topbar():
 <div class="topbar">
   <div class="container">
     <div class="topbar-left">
+      <span class="topbar-item open-badge" id="openBadge"><span class="dot"></span>চেক হচ্ছে…</span>
       <span class="topbar-item">{I["pin"]} D.S. Road, Sunamganj 3000</span>
       <span class="topbar-item">{I["clock"]} সকাল ৯টা – রাত ৭টা</span>
     </div>
     <div class="topbar-right">
-      <span class="topbar-item open-badge" id="openBadge"><span class="dot"></span>চেক হচ্ছে…</span>
       <span class="topbar-item">{I["phone"]} {phones}</span>
     </div>
   </div>

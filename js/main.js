@@ -56,6 +56,11 @@
     mainNav.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", closeNav);
     });
+
+    /* Close drawer if resized to desktop */
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 920) closeNav();
+    });
   }
 
   /* ---------- Footer year ---------- */
@@ -78,7 +83,9 @@
 
   function isOpenNow() {
     const t = getDhakaNow();
-    const minutes = t.hours * 60 + t.mins;
+    /* some engines report "24" at midnight — normalize */
+    const hours = t.hours === 24 ? 0 : t.hours;
+    const minutes = hours * 60 + t.mins;
     if (t.day === "Fri") return minutes >= 11 * 60 && minutes < 17 * 60;
     return minutes >= 9 * 60 && minutes < 19 * 60;
   }
@@ -180,6 +187,18 @@
       d.addEventListener("click", function () { goTo(di); });
     });
 
+    /* Touch swipe support */
+    let touchStartX = null;
+    track.addEventListener("touchstart", function (e) {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    track.addEventListener("touchend", function (e) {
+      if (touchStartX === null) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 45) goTo(dx < 0 ? idx + 1 : idx - 1);
+      touchStartX = null;
+    }, { passive: true });
+
     let timer = setInterval(function () { goTo(idx + 1); }, 5500);
     const slider = document.getElementById("testiSlider");
     if (slider) {
@@ -187,6 +206,10 @@
       slider.addEventListener("mouseleave", function () {
         timer = setInterval(function () { goTo(idx + 1); }, 5500);
       });
+      slider.addEventListener("touchstart", function () { clearInterval(timer); }, { passive: true });
+      slider.addEventListener("touchend", function () {
+        timer = setInterval(function () { goTo(idx + 1); }, 5500);
+      }, { passive: true });
     }
   }
 
