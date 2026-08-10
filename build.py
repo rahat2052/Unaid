@@ -468,7 +468,7 @@ def page_index():
   <section class="section">
     <div class="container split">
       <div class="split-img reveal">
-        <img src="images/about.jpg" alt="UniAid কোচিং সেন্টারে শিক্ষক–শিক্ষার্থী ক্লাসরুমে">
+        <img src="images/about.jpg" alt="UniAid কোচিং সেন্টারে শিক্ষক–শিক্ষার্থী ক্লাসরুমে" loading="lazy">
         <div class="img-badge">সুনামগঞ্জে<br>বিশ্বস্ত কোচিং</div>
       </div>
       <div class="split-body reveal">
@@ -685,7 +685,7 @@ def page_about():
   <section class="section">
     <div class="container split">
       <div class="split-img reveal">
-        <img src="images/about.jpg" alt="UniAid সুনামগঞ্জ শাখার ক্লাসরুম">
+        <img src="images/about.jpg" alt="UniAid সুনামগঞ্জ শাখার ক্লাসরুম" loading="lazy">
         <div class="img-badge">শিক্ষার্থীদের<br>পাশে আমরা</div>
       </div>
       <div class="split-body reveal">
@@ -981,7 +981,7 @@ def page_results():
     <div class="container split">
       <div>
         <div class="result-showcase reveal">
-          <img src="images/success.jpg" alt="UniAid শিক্ষার্থীদের সাফল্য উদযাপন">
+          <img src="images/success.jpg" alt="UniAid শিক্ষার্থীদের সাফল্য উদযাপন" loading="lazy">
           <div class="rs-cap">
             <h3>সাফল্য শুধু পরীক্ষার ফল নয়</h3>
             <p>প্রতিটি শিক্ষার্থীর আত্মবিশ্বাস, নিয়মিত অনুশীলন আর সঠিক দিকনির্দেশনা — এই তিনটিই আমাদের কাছে সাফল্যের অঙ্গ।</p>
