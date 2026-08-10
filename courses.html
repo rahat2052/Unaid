@@ -1220,6 +1220,136 @@ input, select, textarea { font-size: 16px; }  /* prevent iOS auto-zoom */
   .ai-chip { font-size: 12px; padding: 6px 11px; }
 }
 
+/* ============================================================
+   v5 — Deep mobile polish (320px → 480px → 640px)
+   ============================================================ */
+
+/* ---------- Global mobile hardening ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-x: clip; }  /* no horizontal scroll ever */
+h1, h2, h3 { text-wrap: balance; }
+p, li, td { overflow-wrap: break-word; }
+
+/* ---------- Nav drawer: modern height units + no scroll chaining ---------- */
+.main-nav {
+  height: 100vh;
+  height: 100dvh;               /* iOS URL-bar aware */
+  overscroll-behavior: contain;
+}
+
+/* ---------- Buttons: never overflow, smaller on mobile ---------- */
+.btn { white-space: normal; }   /* allow wrap instead of overflow */
+@media (max-width: 640px) {
+  .btn { padding: 12px 18px; font-size: 15px; }
+  .btn-lg { padding: 14px 22px; font-size: 16px; }
+  .btn-sm { padding: 9px 14px; font-size: 13.5px; }
+}
+
+/* ---------- Topbar: declutter on tiny screens ---------- */
+@media (max-width: 520px) {
+  .topbar-item.address-item { display: none; }      /* keep badge + hours */
+}
+@media (max-width: 380px) {
+  .topbar-item.hours-item { display: none; }        /* keep badge only */
+}
+
+/* ---------- Hero: tighter on small phones ---------- */
+@media (max-width: 480px) {
+  .hero-content { padding: 48px 0 40px; }
+  .hero h1 { font-size: 1.9rem; line-height: 1.3; }
+  .hero p.lead { font-size: 0.98rem; line-height: 1.7; }
+}
+
+/* ---------- Headings balance + section rhythm ---------- */
+@media (max-width: 640px) {
+  .section { padding: 46px 0; }
+  .section-title { font-size: 1.45rem; line-height: 1.35; }
+  .section-sub { font-size: 15px; }
+  .eyebrow { font-size: 12.5px; }
+}
+
+/* ---------- Stats: bigger touch-less cards on mobile ---------- */
+@media (max-width: 640px) {
+  .stats-grid { gap: 18px 10px; }
+  .stat { padding: 6px 2px; }
+  .stat h3 { font-size: 17px; }
+  .stat p { font-size: 12.5px; line-height: 1.5; }
+}
+
+/* ---------- Course cards mobile ---------- */
+@media (max-width: 640px) {
+  .course-card ul.features li { font-size: 14px; }
+  .course-card .card-link { font-size: 14px; }
+  .course-card .btn { width: 100%; }               /* stacked buttons */
+}
+
+/* ---------- Notice cards mobile ---------- */
+@media (max-width: 640px) {
+  .notice-card { gap: 13px; }
+  .notice-card .notice-icon { width: 42px; height: 42px; }
+  .notice-card h3 { font-size: 15.5px; }
+  .notice-card p { font-size: 14px; }
+}
+
+/* ---------- CTA band mobile ---------- */
+@media (max-width: 640px) {
+  .cta-band { padding: 34px 16px; border-radius: 16px; }
+  .cta-band h2 { font-size: 1.35rem; }
+  .cta-band p { font-size: 14.5px; }
+}
+
+/* ---------- Contact cards mobile ---------- */
+@media (max-width: 640px) {
+  .contact-card .big-phone { font-size: 18px; }
+  .contact-card p { font-size: 14px; }
+}
+
+/* ---------- Admission page steps mobile ---------- */
+@media (max-width: 640px) {
+  .step-list { gap: 14px; }
+  .step p { font-size: 14px; }
+}
+
+/* ---------- Map: better mobile height ---------- */
+@media (max-width: 640px) {
+  .map-wrap iframe { height: 260px; }
+}
+
+/* ---------- Footer mobile ---------- */
+@media (max-width: 640px) {
+  .site-footer h4 { font-size: 15px; margin-bottom: 12px; }
+  .site-footer p, .footer-links a, .footer-contact li { font-size: 13.5px; }
+  .footer-bottom { font-size: 12px; }
+  .footer-bottom .credit { display: block; margin-top: 6px; }
+}
+
+/* ---------- Preloader: fit small screens ---------- */
+@media (max-width: 480px) {
+  .pre-logo { width: 62px; height: 62px; border-radius: 17px; }
+  .pre-text { font-size: 12.5px; }
+}
+
+/* ---------- AI widget: max height on small phones ---------- */
+@media (max-width: 420px) {
+  .ai-widget { height: min(480px, calc(100dvh - 170px)); }
+  .ai-msgs { padding: 12px 10px; }
+  .ai-chip { padding: 6px 10px; font-size: 11.5px; }
+}
+
+/* ---------- Touch targets on mobile (WCAG 44px+) ---------- */
+@media (max-width: 640px) {
+  .main-nav a { padding: 15px 14px; font-size: 17px; }
+  .footer-links a { padding: 4px 0; }
+  .ticker-track span { font-size: 12.5px; }
+}
+
+/* ---------- Landscape phones ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { min-height: auto; }
+  .hero-content { padding: 40px 0; }
+  .mobile-bar { display: grid; }
+}
+
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
@@ -1266,8 +1396,8 @@ setTimeout(function () {
   <div class="container">
     <div class="topbar-left">
       <span class="topbar-item open-badge" id="openBadge"><span class="dot"></span>চেক হচ্ছে…</span>
-      <span class="topbar-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> D.S. Road, Sunamganj 3000</span>
-      <span class="topbar-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> সকাল ৯টা – রাত ৭টা</span>
+      <span class="topbar-item address-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> D.S. Road, Sunamganj 3000</span>
+      <span class="topbar-item hours-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> সকাল ৯টা – রাত ৭টা</span>
     </div>
     <div class="topbar-right">
       <span class="topbar-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> <a href="tel:+8801823079174">01823-079174</a> &nbsp;•&nbsp; <a href="tel:+8801949466990">01949-466990</a> &nbsp;•&nbsp; <a href="tel:+8801742330733">01742-330733</a></span>
@@ -1276,8 +1406,8 @@ setTimeout(function () {
 </div>
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span>🎓 ২০২৬ সেশনের ভর্তি কার্যক্রম চলছে</span><span>📞 কল করুন: ০১৮২৩-০৭৯১৭৪</span><span>📍 D.S. Road, সুনামগঞ্জ ৩০০০</span><span>✍️ অনলাইন ভর্তি ফরম: uniaid-sunamganj.vercel.app</span>
-    <span>🎓 ২০২৬ সেশনের ভর্তি কার্যক্রম চলছে</span><span>📞 কল করুন: ০১৮২৩-০৭৯১৭৪</span><span>📍 D.S. Road, সুনামগঞ্জ ৩০০০</span><span>✍️ অনলাইন ভর্তি ফরম: uniaid-sunamganj.vercel.app</span>
+    <span>🎓 ২০২৬ সেশনের ভর্তি কার্যক্রম চলছে</span><span>📞 কল করুন: ০১৮২৩-০৭৯১৭৪</span><span>📍 D.S. Road, সুনামগঞ্জ ৩০০০</span><span>✍️ ভর্তি ফরম: ওয়েবসাইটের 'ভর্তি' পেজে</span>
+    <span>🎓 ২০২৬ সেশনের ভর্তি কার্যক্রম চলছে</span><span>📞 কল করুন: ০১৮২৩-০৭৯১৭৪</span><span>📍 D.S. Road, সুনামগঞ্জ ৩০০০</span><span>✍️ ভর্তি ফরম: ওয়েবসাইটের 'ভর্তি' পেজে</span>
   </div>
 </div><header class="site-header" id="siteHeader">
   <div class="container header-inner">

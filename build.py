@@ -153,8 +153,8 @@ setTimeout(function () {{
   <div class="container">
     <div class="topbar-left">
       <span class="topbar-item open-badge" id="openBadge"><span class="dot"></span>চেক হচ্ছে…</span>
-      <span class="topbar-item">{I["pin"]} D.S. Road, Sunamganj 3000</span>
-      <span class="topbar-item">{I["clock"]} সকাল ৯টা – রাত ৭টা</span>
+      <span class="topbar-item address-item">{I["pin"]} D.S. Road, Sunamganj 3000</span>
+      <span class="topbar-item hours-item">{I["clock"]} সকাল ৯টা – রাত ৭টা</span>
     </div>
     <div class="topbar-right">
       <span class="topbar-item">{I["phone"]} {phones}</span>
@@ -163,8 +163,8 @@ setTimeout(function () {{
 </div>
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span>🎓 ২০২৬ সেশনের ভর্তি কার্যক্রম চলছে</span><span>📞 কল করুন: ০১৮২৩-০৭৯১৭৪</span><span>📍 D.S. Road, সুনামগঞ্জ ৩০০০</span><span>✍️ অনলাইন ভর্তি ফরম: uniaid-sunamganj.vercel.app</span>
-    <span>🎓 ২০২৬ সেশনের ভর্তি কার্যক্রম চলছে</span><span>📞 কল করুন: ০১৮২৩-০৭৯১৭৪</span><span>📍 D.S. Road, সুনামগঞ্জ ৩০০০</span><span>✍️ অনলাইন ভর্তি ফরম: uniaid-sunamganj.vercel.app</span>
+    <span>🎓 ২০২৬ সেশনের ভর্তি কার্যক্রম চলছে</span><span>📞 কল করুন: ০১৮২৩-০৭৯১৭৪</span><span>📍 D.S. Road, সুনামগঞ্জ ৩০০০</span><span>✍️ ভর্তি ফরম: ওয়েবসাইটের 'ভর্তি' পেজে</span>
+    <span>🎓 ২০২৬ সেশনের ভর্তি কার্যক্রম চলছে</span><span>📞 কল করুন: ০১৮২৩-০৭৯১৭৪</span><span>📍 D.S. Road, সুনামগঞ্জ ৩০০০</span><span>✍️ ভর্তি ফরম: ওয়েবসাইটের 'ভর্তি' পেজে</span>
   </div>
 </div>"""
 
