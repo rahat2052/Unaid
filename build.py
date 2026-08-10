@@ -10,6 +10,15 @@ import os
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
+# ---------------------------------------------------------------- inline assets
+def _read(p):
+    with open(os.path.join(BASE, p), encoding="utf-8") as f:
+        return f.read()
+
+CSS_INLINE = _read("css/style.css")
+JS_MAIN = _read("js/main.js")
+JS_AI = _read("js/ai.js")
+
 # ---------------------------------------------------------------- icons
 I = {
  "cap": '<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 10 4 23l28 13 24-11v14h4V23L32 10z" fill="#fbbf24"/><path d="M12 33v10c0 4.2 9 7.5 20 7.5s20-3.3 20-7.5V33L32 42 12 33z" fill="#f59e0b"/></svg>',
@@ -115,9 +124,11 @@ def head(title, desc, canonical, og_image="images/og-image.jpg"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<style>
+{CSS_INLINE}
+</style>
+<script>document.documentElement.classList.add('js');</script>
 {jsonld}
-<script src="js/main.js" defer></script>
 </head>
 <body>"""
 
@@ -128,6 +139,16 @@ def topbar():
   <div class="pre-logo">{I["cap"]}</div>
   <div class="pre-text">UniAid · Sunamganj</div>
 </div>
+<script>
+window.addEventListener('load', function () {{
+  var p = document.getElementById('preloader');
+  if (p) p.classList.add('hide');
+}});
+setTimeout(function () {{
+  var p = document.getElementById('preloader');
+  if (p) p.classList.add('hide');
+}}, 2500);
+</script>
 <div class="topbar">
   <div class="container">
     <div class="topbar-left">
@@ -229,9 +250,41 @@ def footer():
 </footer>
 
 <div class="floating">
+  <button class="fab fab-ai" id="aiFab" aria-label="Unaid AI — সহকারীর সাথে কথা বলুন" aria-expanded="false">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a2 2 0 0 1 2 2h3a1 1 0 0 1 1 1v3h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-3H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h1V5a1 1 0 0 1 1-1h3a2 2 0 0 1 2-2zm0 2v2h4V6h-4zm-4 8a1.4 1.4 0 1 0 0 2.8A1.4 1.4 0 0 0 8 12zm8 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM8 16.5v1h8v-1H8z"/></svg>
+  </button>
   <a class="fab fab-wa" id="waFab" href="https://wa.me/{WA}?text=আসসালামু%20আলাইকুম,%20ভর্তি%20সংক্রান্ত%20জানতে%20চাই।" target="_blank" rel="noopener" aria-label="WhatsApp-এ মেসেজ দিন">{I["wa"]}</a>
   <a class="fab fab-call" href="tel:+8801823079174" aria-label="কল করুন">{I["phone"]}</a>
   <button class="to-top" id="toTop" aria-label="পেজের উপরে যান">{I["up"]}</button>
+</div>
+
+<div class="ai-widget" id="aiWidget" role="dialog" aria-label="Unaid AI চ্যাট সহকারী">
+  <div class="ai-head">
+    <span class="ai-avatar">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a2 2 0 0 1 2 2h3a1 1 0 0 1 1 1v3h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-3H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h1V5a1 1 0 0 1 1-1h3a2 2 0 0 1 2-2zm0 2v2h4V6h-4zm-4 8a1.4 1.4 0 1 0 0 2.8A1.4 1.4 0 0 0 8 12zm8 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM8 16.5v1h8v-1H8z"/></svg>
+    </span>
+    <div class="ai-head-txt">
+      <strong>Unaid AI</strong>
+      <small>UniAid সুনামগঞ্জের ভার্চুয়াল সহকারী</small>
+      <span class="ai-online"><span class="dot"></span>অনলাইন — এখনই উত্তর দেয়</span>
+    </div>
+    <button class="ai-close" id="aiClose" aria-label="চ্যাট বন্ধ করুন">&times;</button>
+  </div>
+  <div class="ai-msgs" id="aiMsgs"></div>
+  <div class="ai-chips" id="aiChips">
+    <button class="ai-chip" data-q="ভর্তি প্রক্রিয়া কী?">🎓 ভর্তি</button>
+    <button class="ai-chip" data-q="কোর্স ও ফি কত?">💰 কোর্স ও ফি</button>
+    <button class="ai-chip" data-q="ক্লাসের সময় কখন?">🕘 ক্লাসের সময়</button>
+    <button class="ai-chip" data-q="ঠিকানা কোথায়?">📍 ঠিকানা</button>
+    <button class="ai-chip" data-q="মেডিকেল প্রস্তুতি সম্পর্কে বলো">🩺 মেডিকেল</button>
+    <button class="ai-chip" data-q="যোগাযোগের নম্বর দাও">📞 যোগাযোগ</button>
+  </div>
+  <div class="ai-inputbar">
+    <input type="text" id="aiInput" placeholder="আপনার প্রশ্ন লিখুন..." autocomplete="off" aria-label="Unaid AI-কে প্রশ্ন করুন">
+    <button class="ai-send" id="aiSend" aria-label="পাঠান">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
 </div>
 
 <div class="wa-pop" id="waPop" role="dialog" aria-label="WhatsApp দ্রুত যোগাযোগ">
@@ -264,7 +317,10 @@ def footer():
   <div class="lightbox-cap" id="lightboxCap"></div>
 </div>
 
-<script src="js/main.js"></script>
+<script>
+{JS_MAIN}
+{JS_AI}
+</script>
 </body>
 </html>"""
 
