@@ -7,20 +7,33 @@
 
 ---
 
+## ✨ ফিচারসমূহ (v2)
+
+- 🎨 প্রিমিয়াম ডিজাইন — অ্যানিমেটেড হিরো (গ্লো অর্ব + ফ্লোটিং কার্ড), ওয়েভ ডিভাইডার, গ্রেডিয়েন্ট টেক্সট
+- 🟢 **লাইভ খোলা/বন্ধ স্ট্যাটাস** — বাংলাদেশ সময় অনুযায়ী অটোমেটিক
+- 📢 স্ক্রলিং টিকার (ভর্তি নোটিশ)
+- ⭐ টেস্টিমোনিয়াল স্লাইডার (অটো-রোটেট + ডট নেভিগেশন)
+- 🔢 অ্যানিমেটেড কাউন্টার (স্ট্যাটস)
+- 💬 WhatsApp কুইক-চ্যাট পপআপ + মোবাইলের জন্য স্টিকি অ্যাকশন বার (কল/WhatsApp/ভর্তি)
+- 🖼️ ৮ ছবির গ্যালারি + লাইটবক্স
+- 📱 সম্পূর্ণ রেসপন্সিভ (মোবাইল-ফার্স্ট)
+- 🔍 SEO: JSON-LD স্কিমা, canonical, Open Graph, Twitter Card, sitemap, robots, webmanifest
+- ⚡ প্রিলোডার, প্রিলোড, লেজি-লোড, অপ্টিমাইজড ছবি
+
 ## 🚀 Vercel-এ Deploy করার নিয়ম
 
 এটি একটি সম্পূর্ণ **স্ট্যাটিক ওয়েবসাইট** — কোনো build step বা server দরকার হয় না।
 
 1. [vercel.com](https://vercel.com)-এ GitHub দিয়ে লগইন করুন
 2. **Add New → Project** → `rahat2052/Unaid` রিপোজিটরি নির্বাচন করুন
-3. **Branch:** `website-v1` (এই ব্রাঞ্চে পুরো ওয়েবসাইট আছে)
+3. **Branch:** `main` (সবশেষ আপডেট এখানেই আছে)
 4. **Framework Preset:** Other — **Build Command:** `None`
 5. **Output Directory:** `None` (রুটে `.html` ফাইল আছে)
 6. **Deploy** চাপুন — শেষ! 🎉
 
-> **গুরুত্বপূর্ণ:** Deploy-এর পর `sitemap.xml`, `robots.txt` এবং সব পেজের
-> `<meta property="og:image">`-এ থাকা `https://uniaid-sunamganj.vercel.app` ঠিকানাটি
-> আপনার আসল Vercel URL দিয়ে বদলে দিন (replace all)।
+> **গুরুত্বপূর্ণ:** Deploy-এর পর `sitemap.xml`, `robots.txt`, `site.webmanifest`, `build.py`
+> এবং সব পেজের meta/canonical/JSON-LD-তে থাকা `https://uniaid-sunamganj.vercel.app`
+> ঠিকানাটি আপনার আসল Vercel URL দিয়ে বদলে নিন (replace all + rebuild)।
 
 ## 📁 ফাইল স্ট্রাকচার
 
@@ -30,20 +43,21 @@
 ├── courses.html        # কোর্সসমূহ
 ├── admission.html      # ভর্তি (WhatsApp ফরম)
 ├── results.html        # সাফল্য
-├── gallery.html        # গ্যালারি
-├── contact.html        # যোগাযোগ + Google Maps
+├── gallery.html        # গ্যালারি (লাইটবক্স)
+├── contact.html        # যোগাযোগ + Google Maps + খোলার সময়
 ├── 404.html
-├── css/style.css       # সম্পূর্ণ ডিজাইন
-├── js/main.js          # নেভিগেশন, লাইটবক্স, ভর্তি ফরম ইত্যাদি
+├── css/style.css       # সম্পূর্ণ ডিজাইন (v2)
+├── js/main.js          # সব ইন্টারঅ্যাকশন (v2)
 ├── images/             # সব ছবি (AI-জেনারেটেড, কপিরাইট-নিরাপদ)
-├── build.py            # পেজ জেনারেটর (head/footer consistency)
+├── build.py            # পেজ জেনারেটর (head/footer consistency + SEO)
+├── site.webmanifest    # PWA ম্যানিফেস্ট
 ├── robots.txt
 └── sitemap.xml
 ```
 
 ## ✏️ কনটেন্ট বদলাতে চাইলে
 
-- সব পেজের হেডার/ফুটার একসাথে বদলাতে `build.py` এডিট করে আবার চালান:
+- সব পেজের হেডার/ফুটার/SEO একসাথে বদলাতে `build.py` এডিট করে আবার চালান:
   ```bash
   python3 build.py
   ```
@@ -54,3 +68,5 @@
 - কোর্স ফি ও ব্যাচ সংক্রান্ত তথ্য যাচাই করা হয়নি বলে ওয়েবসাইটে **"যোগাযোগ করুন"**
   বাটন রাখা হয়েছে — আসল তথ্য পেলে সেগুলো আপডেট করা যাবে।
 - ছবিগুলো AI-জেনারেটেড উদাহরণ ছবি; আসল ক্লাসরুম/ইভেন্টের ছবি পেলে বদলে দিন।
+- টেস্টিমোনিয়ালগুলো পরিচয়-ছাড়া সাধারণ উদাহরণ — আসল মতামত পেলে বদলে দিন।
+

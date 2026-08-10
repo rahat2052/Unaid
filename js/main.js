@@ -1,15 +1,24 @@
 /* ============================================================
    UniAid Coaching Center — Sunamganj Branch
-   Main JavaScript v1.0
+   Main JavaScript v2.0
    ============================================================ */
 (function () {
   "use strict";
 
+  /* ---------- Preloader ---------- */
+  const preloader = document.getElementById("preloader");
+  if (preloader) {
+    window.addEventListener("load", function () {
+      setTimeout(function () { preloader.classList.add("hide"); }, 350);
+    });
+    /* safety fallback */
+    setTimeout(function () { preloader.classList.add("hide"); }, 3500);
+  }
+
   /* ---------- Sticky header shadow ---------- */
   const header = document.getElementById("siteHeader");
-  const onScrollHeader = () => {
-    if (!header) return;
-    header.classList.toggle("scrolled", window.scrollY > 10);
+  const onScrollHeader = function () {
+    if (header) header.classList.toggle("scrolled", window.scrollY > 10);
   };
   window.addEventListener("scroll", onScrollHeader, { passive: true });
   onScrollHeader();
@@ -23,7 +32,8 @@
     mainNav.classList.remove("open");
     navToggle.classList.remove("open");
     navToggle.setAttribute("aria-expanded", "false");
-    document.querySelector(".nav-backdrop")?.remove();
+    const bd = document.querySelector(".nav-backdrop");
+    if (bd) bd.remove();
     document.body.style.overflow = "";
   }
 
@@ -39,10 +49,10 @@
         backdrop.addEventListener("click", closeNav);
         document.body.appendChild(backdrop);
       } else {
-        document.querySelector(".nav-backdrop")?.remove();
+        const bd = document.querySelector(".nav-backdrop");
+        if (bd) bd.remove();
       }
     });
-    /* Close nav when a link inside is clicked */
     mainNav.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", closeNav);
     });
@@ -51,6 +61,52 @@
   /* ---------- Footer year ---------- */
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Live Open/Closed status (Asia/Dhaka) ---------- */
+  function getDhakaNow() {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Dhaka",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    }).formatToParts(new Date());
+    const map = {};
+    parts.forEach(function (p) { map[p.type] = p.value; });
+    return { day: map.weekday, hours: parseInt(map.hour, 10), mins: parseInt(map.minute, 10) };
+  }
+
+  function isOpenNow() {
+    const t = getDhakaNow();
+    const minutes = t.hours * 60 + t.mins;
+    if (t.day === "Fri") return minutes >= 11 * 60 && minutes < 17 * 60;
+    return minutes >= 9 * 60 && minutes < 19 * 60;
+  }
+
+  const openBadge = document.getElementById("openBadge");
+  if (openBadge) {
+    const open = isOpenNow();
+    openBadge.classList.toggle("closed", !open);
+    openBadge.innerHTML =
+      '<span class="dot"></span>' +
+      (open ? "এখন খোলা" : "এখন বন্ধ — খোলা সকাল ৯টায়");
+  }
+
+  /* ---------- Today row highlight (hours table) ---------- */
+  const dayKeys = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+  const nowDay = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Dhaka", weekday: "short" }).format(new Date()).toLowerCase();
+  const dayMap = { sun: "sunday", mon: "monday", tue: "tuesday", wed: "wednesday", thu: "thursday", fri: "friday", sat: "saturday" };
+  const rowKey = dayMap[nowDay] || dayKeys[new Date().getDay()];
+  document.querySelectorAll("[data-day='" + rowKey + "']").forEach(function (row) {
+    row.classList.add("hours-today");
+    const firstTd = row.querySelector("td");
+    if (firstTd) {
+      firstTd.insertAdjacentHTML(
+        "afterbegin",
+        ' <span style="font-size:11px;background:var(--accent);color:#142a66;padding:1px 8px;border-radius:999px;font-weight:800;margin-left:6px;">আজ</span>'
+      );
+    }
+  });
 
   /* ---------- Reveal on scroll ---------- */
   const revealEls = document.querySelectorAll(".reveal");
@@ -71,16 +127,75 @@
     revealEls.forEach(function (el) { el.classList.add("in"); });
   }
 
+  /* ---------- Counter animation ---------- */
+  function animateCounter(el) {
+    const target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    const dur = 1400;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  const counters = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window && counters.length) {
+    const cio = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            cio.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+    counters.forEach(function (c) { cio.observe(c); });
+  } else {
+    counters.forEach(function (c) { c.textContent = c.getAttribute("data-count"); });
+  }
+
+  /* ---------- Testimonials slider ---------- */
+  const track = document.getElementById("testiTrack");
+  if (track) {
+    const slides = track.children.length;
+    let idx = 0;
+    const dotsWrap = document.getElementById("testiDots");
+    const dots = dotsWrap ? dotsWrap.querySelectorAll(".testi-dot") : [];
+
+    function goTo(i) {
+      idx = (i + slides) % slides;
+      track.style.transform = "translateX(-" + idx * 100 + "%)";
+      dots.forEach(function (d, di) { d.classList.toggle("active", di === idx); });
+    }
+
+    const prevBtn = document.getElementById("testiPrev");
+    const nextBtn = document.getElementById("testiNext");
+    if (prevBtn) prevBtn.addEventListener("click", function () { goTo(idx - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { goTo(idx + 1); });
+    dots.forEach(function (d, di) {
+      d.addEventListener("click", function () { goTo(di); });
+    });
+
+    let timer = setInterval(function () { goTo(idx + 1); }, 5500);
+    const slider = document.getElementById("testiSlider");
+    if (slider) {
+      slider.addEventListener("mouseenter", function () { clearInterval(timer); });
+      slider.addEventListener("mouseleave", function () {
+        timer = setInterval(function () { goTo(idx + 1); }, 5500);
+      });
+    }
+  }
+
   /* ---------- Back to top ---------- */
   const toTop = document.getElementById("toTop");
   if (toTop) {
-    window.addEventListener(
-      "scroll",
-      function () {
-        toTop.classList.toggle("show", window.scrollY > 500);
-      },
-      { passive: true }
-    );
+    window.addEventListener("scroll", function () {
+      toTop.classList.toggle("show", window.scrollY > 500);
+    }, { passive: true });
     toTop.addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
@@ -123,6 +238,27 @@
     });
   }
 
+  /* ---------- WhatsApp quick-chat popup ---------- */
+  const waFab = document.getElementById("waFab");
+  const waPop = document.getElementById("waPop");
+  const waPopClose = document.getElementById("waPopClose");
+  if (waFab && waPop) {
+    waFab.addEventListener("click", function (e) {
+      e.preventDefault();
+      waPop.classList.toggle("open");
+    });
+    if (waPopClose) {
+      waPopClose.addEventListener("click", function () {
+        waPop.classList.remove("open");
+      });
+    }
+    document.addEventListener("click", function (e) {
+      if (!waPop.contains(e.target) && !waFab.contains(e.target)) {
+        waPop.classList.remove("open");
+      }
+    });
+  }
+
   /* ---------- Admission form → WhatsApp ---------- */
   const admissionForm = document.getElementById("admissionForm");
   const waNumber = admissionForm ? admissionForm.getAttribute("data-wa") : "";
@@ -139,6 +275,10 @@
 
       if (!name || !phone) {
         alert("অনুগ্রহ করে নাম ও মোবাইল নম্বরটি দিন।");
+        return;
+      }
+      if (!/^01[0-9]{9}$/.test(phone)) {
+        alert("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 01823079174)।");
         return;
       }
 
@@ -162,21 +302,5 @@
 
       window.open(waUrl, "_blank", "noopener");
     });
-  }
-
-  /* ---------- Hours: highlight today ---------- */
-  const todayRow = document.getElementById("todayRow");
-  if (todayRow) {
-    const dayNames = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
-    const now = new Date();
-    const key = dayNames[now.getDay()];
-    const row = document.querySelector("[data-day='" + key + "']");
-    if (row) {
-      row.classList.add("hours-today");
-      row.firstElementChild.insertAdjacentHTML(
-        "afterbegin",
-        ' <span style="font-size:11px;background:var(--accent);color:#142a66;padding:1px 8px;border-radius:999px;font-weight:800;margin-left:6px;">আজ</span>'
-      );
-    }
   }
 })();

@@ -60,7 +60,32 @@ HOURS = [
 DAY_KEYS = ["monday","tuesday","wednesday","thursday","friday","saturday","sunday"]
 
 
-def head(title, desc, og_image="images/hero.jpg"):
+def head(title, desc, canonical, og_image="images/og-image.jpg"):
+    jsonld = """<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "UniAid Coaching Center, Sunamganj Branch",
+  "alternateName": "Uniaid Plus Coaching Center",
+  "description": "বিশ্ববিদ্যালয়, মেডিকেল ও ইঞ্জিনিয়ারিং ভর্তি পরীক্ষার প্রস্তুতির জন্য UniAid Coaching Center-এর সুনামগঞ্জ শাখা — D.S. Road, Sunamganj।",
+  "url": "https://uniaid-sunamganj.vercel.app/",
+  "image": "https://uniaid-sunamganj.vercel.app/images/og-image.jpg",
+  "telephone": ["+8801823079174", "+8801949466990", "+8801742330733"],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "D.S. Road",
+    "addressLocality": "Sunamganj",
+    "postalCode": "3000",
+    "addressCountry": "BD"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 25.0715601, "longitude": 91.4046258 },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Saturday","Sunday"], "opens": "09:00", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "11:00", "closes": "17:00" }
+  ],
+  "sameAs": ["https://www.facebook.com/uniaid.mmz"]
+}
+</script>"""
     return f"""<!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -71,17 +96,27 @@ def head(title, desc, og_image="images/hero.jpg"):
 <meta name="keywords" content="UniAid Coaching Center Sunamganj, UniAid Sunamganj Branch, UniAid Sunamganj, Coaching Center Sunamganj, Sunamganj Coaching Center, UniAid ভর্তি, বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি সুনামগঞ্জ, D.S Road Sunamganj">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1e3a8a">
+<link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UniAid Coaching Center — Sunamganj Branch">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
+<meta property="og:url" content="{canonical}">
 <meta property="og:image" content="https://uniaid-sunamganj.vercel.app/{og_image}">
 <meta property="og:locale" content="bn_BD">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="https://uniaid-sunamganj.vercel.app/{og_image}">
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="apple-touch-icon" href="images/favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" as="image" href="images/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+{jsonld}
 <script src="js/main.js" defer></script>
 </head>
 <body>"""
@@ -89,15 +124,26 @@ def head(title, desc, og_image="images/hero.jpg"):
 
 def topbar():
     phones = " &nbsp;•&nbsp; ".join(f'<a href="tel:{tel}">{num}</a>' for num, tel in PHONES)
-    return f"""<div class="topbar">
+    return f"""<div id="preloader" aria-hidden="true">
+  <div class="pre-logo">{I["cap"]}</div>
+  <div class="pre-text">UniAid · Sunamganj</div>
+</div>
+<div class="topbar">
   <div class="container">
     <div class="topbar-left">
       <span class="topbar-item">{I["pin"]} D.S. Road, Sunamganj 3000</span>
       <span class="topbar-item">{I["clock"]} সকাল ৯টা – রাত ৭টা</span>
     </div>
     <div class="topbar-right">
+      <span class="topbar-item open-badge" id="openBadge"><span class="dot"></span>চেক হচ্ছে…</span>
       <span class="topbar-item">{I["phone"]} {phones}</span>
     </div>
+  </div>
+</div>
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>🎓 ২০২৬ সেশনের ভর্তি কার্যক্রম চলছে</span><span>📞 কল করুন: ০১৮২৩-০৭৯১৭৪</span><span>📍 D.S. Road, সুনামগঞ্জ ৩০০০</span><span>✍️ অনলাইন ভর্তি ফরম: uniaid-sunamganj.vercel.app</span>
+    <span>🎓 ২০২৬ সেশনের ভর্তি কার্যক্রম চলছে</span><span>📞 কল করুন: ০১৮২৩-০৭৯১৭৪</span><span>📍 D.S. Road, সুনামগঞ্জ ৩০০০</span><span>✍️ অনলাইন ভর্তি ফরম: uniaid-sunamganj.vercel.app</span>
   </div>
 </div>"""
 
@@ -182,9 +228,33 @@ def footer():
 </footer>
 
 <div class="floating">
-  <a class="fab fab-wa" href="https://wa.me/{WA}" target="_blank" rel="noopener" aria-label="WhatsApp-এ মেসেজ দিন">{I["wa"]}</a>
+  <a class="fab fab-wa" id="waFab" href="https://wa.me/{WA}?text=আসসালামু%20আলাইকুম,%20ভর্তি%20সংক্রান্ত%20জানতে%20চাই।" target="_blank" rel="noopener" aria-label="WhatsApp-এ মেসেজ দিন">{I["wa"]}</a>
   <a class="fab fab-call" href="tel:+8801823079174" aria-label="কল করুন">{I["phone"]}</a>
   <button class="to-top" id="toTop" aria-label="পেজের উপরে যান">{I["up"]}</button>
+</div>
+
+<div class="wa-pop" id="waPop" role="dialog" aria-label="WhatsApp দ্রুত যোগাযোগ">
+  <div class="wa-pop-head">
+    <span class="dot"></span>
+    <div>
+      <strong>UniAid Sunamganj</strong>
+      <small>সাধারণত কয়েক মিনিটে উত্তর দেয়</small>
+    </div>
+    <button class="wa-pop-close" id="waPopClose" aria-label="বন্ধ করুন">&times;</button>
+  </div>
+  <div class="wa-pop-body">
+    <div class="wa-bubble">আসসালামু আলাইকুম! 👋<br><strong>ভর্তি ও কোর্স সংক্রান্ত যেকোনো প্রশ্নে লিখুন — আমরা সাহায্য করব।</strong></div>
+    <div class="wa-pop-actions">
+      <a class="btn btn-whatsapp btn-sm" href="https://wa.me/{WA}?text=ভর্তি%20সংক্রান্ত%20তথ্য%20জানতে%20চাই।" target="_blank" rel="noopener">{I["wa"]} ভর্তি সম্পর্কে জানতে চাই</a>
+      <a class="btn btn-outline btn-sm" href="https://wa.me/{WA}?text=কোর্স%20ও%20ফি%20সংক্রান্ত%20তথ্য%20জানতে%20চাই।" target="_blank" rel="noopener">কোর্স ও ফি জানতে চাই</a>
+    </div>
+  </div>
+</div>
+
+<div class="mobile-bar">
+  <a class="mb-call" href="tel:+8801823079174">{I["phone"]} কল করুন</a>
+  <a class="mb-wa" href="https://wa.me/{WA}" target="_blank" rel="noopener">{I["wa"]} WhatsApp</a>
+  <a class="mb-admit" href="admission.html">{I["doc"]} ভর্তি ফরম</a>
 </div>
 
 <div class="lightbox" id="lightbox">
@@ -297,10 +367,13 @@ def page_index():
 <main>
   <section class="hero">
     <div class="hero-bg" style="background-image:url('images/hero.jpg')"></div>
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-orb orb-3"></div>
     <div class="container">
       <div class="hero-content">
         <span class="hero-eyebrow">🎓 সুনামগঞ্জ শাখা · বিশ্ববিদ্যালয় ভর্তি কোচিং</span>
-        <h1>স্বপ্ন দেখুন,<br>ভর্তি হোন <span class="accent">স্বপ্নের বিশ্ববিদ্যালয়ে</span></h1>
+        <h1>স্বপ্ন দেখুন,<br>ভর্তি হোন <span class="accent grad-text">স্বপ্নের বিশ্ববিদ্যালয়ে</span></h1>
         <p class="lead">UniAid Coaching Center-এর সুনামগঞ্জ শাখায় বিজ্ঞান, মানবিক ও বাণিজ্য ইউনিটের পাশাপাশি মেডিকেল ও ইঞ্জিনিয়ারিং ভর্তি পরীক্ষার আধুনিক প্রস্তুতি — D.S. Road, Sunamganj-এ।</p>
         <div class="hero-actions">
           <a class="btn btn-accent btn-lg" href="admission.html">ভর্তি হোন {I["arrow"]}</a>
@@ -313,13 +386,24 @@ def page_index():
         </div>
       </div>
     </div>
+    <div class="hero-card hc-1">
+      <span class="hc-icon">{I["star"]}</span>
+      <div><small>Google রিভিউ</small><strong>৩.৯ / ৫ ★</strong></div>
+    </div>
+    <div class="hero-card hc-2">
+      <span class="hc-icon">{I["users"]}</span>
+      <div><small>ব্যাচ সাইজ</small><strong>ছোট ব্যাচে পড়ানো হয়</strong></div>
+    </div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,40 C240,80 480,0 720,20 C960,40 1200,70 1440,30 L1440,70 L0,70 Z" fill="#f8fafc"/></svg>
+    </div>
   </section>
 
   <section class="stats-band">
     <div class="container stats-grid">
-      <div class="stat reveal"><div class="stat-icon">{I["book"]}</div><h3>৩টি ইউনিট</h3><p>বিজ্ঞান, মানবিক ও বাণিজ্য</p></div>
-      <div class="stat reveal"><div class="stat-icon">{I["med"]}</div><h3>মেডিকেল ও ইঞ্জিনিয়ারিং</h3><p>ভর্তি পরীক্ষার বিশেষ প্রস্তুতি</p></div>
-      <div class="stat reveal"><div class="stat-icon">{I["clock"]}</div><h3>৭ দিন খোলা</h3><p>প্রতিদিন সকাল ৯টা – রাত ৭টা</p></div>
+      <div class="stat reveal"><div class="stat-icon">{I["book"]}</div><h3><span data-count="3">0</span>টি ইউনিট</h3><p>বিজ্ঞান, মানবিক ও বাণিজ্য</p></div>
+      <div class="stat reveal"><div class="stat-icon">{I["med"]}</div><h3><span data-count="2">0</span>টি বিশেষ প্রস্তুতি</h3><p>মেডিকেল ও ইঞ্জিনিয়ারিং</p></div>
+      <div class="stat reveal"><div class="stat-icon">{I["clock"]}</div><h3><span data-count="7">0</span> দিন খোলা</h3><p>প্রতিদিন সকাল ৯টা – রাত ৭টা</p></div>
       <div class="stat reveal"><div class="stat-icon">{I["pin"]}</div><h3>শহরের কেন্দ্রে</h3><p>D.S. Road, Sunamganj 3000</p></div>
     </div>
   </section>
@@ -382,6 +466,91 @@ def page_index():
       </div>
       <div class="grid grid-3">
         {notice_cards}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">শিক্ষার্থীদের মতামত</span>
+        <h2 class="section-title">তারা যা বলেন</h2>
+        <p class="section-sub">আমাদের শিক্ষার্থী ও অভিভাবকদের কিছু অনুভূতি — সাফল্যের পথে তাদের পাশে থাকাই আমাদের আনন্দ।</p>
+      </div>
+      <div class="testi-slider reveal" id="testiSlider">
+        <div class="testi-viewport">
+          <div class="testi-track" id="testiTrack">
+            <div class="testi-slide">
+              <div class="testi-card">
+                <div class="testi-stars">★★★★★</div>
+                <p class="testi-quote">এখানে প্রতিটি বিষয় খুব সুন্দরভাবে বোঝানো হয়। মডেল টেস্টের পর ক্লাসে বিস্তারিত সমাধান হয়, যেটা প্রস্তুতিতে অনেক কাজে দেয়।</p>
+                <div class="testi-person">
+                  <span class="testi-avatar">ক</span>
+                  <div><strong>একজন শিক্ষার্থী</strong><small>বিজ্ঞান ইউনিট প্রস্তুতি</small></div>
+                </div>
+              </div>
+            </div>
+            <div class="testi-slide">
+              <div class="testi-card">
+                <div class="testi-stars">★★★★★</div>
+                <p class="testi-quote">ছোট ব্যাচ হওয়ায় শিক্ষকরা প্রত্যেকের দিকে খেয়াল রাখেন। প্রশ্ন করলে বিরক্ত হন না, বরং বুঝিয়ে দেন — এই পরিবেশটা সত্যিই ভালো।</p>
+                <div class="testi-person">
+                  <span class="testi-avatar">খ</span>
+                  <div><strong>একজন শিক্ষার্থী</strong><small>মানবিক ইউনিট প্রস্তুতি</small></div>
+                </div>
+              </div>
+            </div>
+            <div class="testi-slide">
+              <div class="testi-card">
+                <div class="testi-stars">★★★★★</div>
+                <p class="testi-quote">ফর্ম ফিলাপ আর ইউনিট বাছাই নিয়ে কাউন্সেলিং দারুণ ছিল। ভর্তি পরীক্ষার পুরো রাস্তাটা যেন অনেক সহজ হয়ে গেছে।</p>
+                <div class="testi-person">
+                  <span class="testi-avatar">গ</span>
+                  <div><strong>একজন শিক্ষার্থী</strong><small>বাণিজ্য ইউনিট প্রস্তুতি</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="testi-nav testi-prev" id="testiPrev" aria-label="আগের মতামত">{I["arrow"]}</button>
+        <button class="testi-nav testi-next" id="testiNext" aria-label="পরের মতামত">{I["arrow"]}</button>
+        <div class="testi-dots" id="testiDots">
+          <button class="testi-dot active" aria-label="মতামত ১"></button>
+          <button class="testi-dot" aria-label="মতামত ২"></button>
+          <button class="testi-dot" aria-label="মতামত ৩"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">সাধারণ প্রশ্ন</span>
+        <h2 class="section-title">প্রায়শই জিজ্ঞাসিত প্রশ্ন</h2>
+        <p class="section-sub">ভর্তি নিয়ে যেসব প্রশ্ন সবাই করে থাকেন — উত্তরগুলো এক নজরে।</p>
+      </div>
+      <div style="max-width:820px;margin:0 auto;">
+        <details class="faq-item reveal">
+          <summary>ভর্তি হতে কী করতে হবে?</summary>
+          <div class="faq-body">সরাসরি শাখায় যোগাযোগ করুন অথবা কল করুন <a href="tel:+8801823079174"><strong>01823-079174</strong></a> / <a href="tel:+8801949466990"><strong>01949-466990</strong></a> নম্বরে। পাশাপাশি আমাদের <a href="admission.html"><strong>অনলাইন ভর্তি ফরম</strong></a> পূরণ করলেও আমরা আপনার সাথে যোগাযোগ করব।</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>কোন কোন ইউনিটের প্রস্তুতি হয়?</summary>
+          <div class="faq-body">বিজ্ঞান (A), মানবিক (B) ও বাণিজ্য (C) ইউনিটের পাশাপাশি মেডিকেল, ইঞ্জিনিয়ারিং ও GST ক্লাস্টার (সিলেট অঞ্চল) — SUST-সহ আঞ্চলিক পরীক্ষার প্রস্তুতিও হয়। বিস্তারিত দেখুন <a href="courses.html"><strong>কোর্সসমূহ</strong></a> পেজে।</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>কোর্স ফি কত?</summary>
+          <div class="faq-body">ফি কোর্সভেদে ভিন্ন হয়ে থাকে এবং সময়ে সময়ে পরিবর্তিত হতে পারে। বর্তমান ফি ও কোনো সুবিধা সংক্রান্ত সঠিক তথ্যের জন্য সরাসরি কল করুন বা শাখায় আসুন।</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>ক্লাস কোন সময়ে হয়?</summary>
+          <div class="faq-body">শাখা প্রতিদিন সকাল ৯টা থেকে রাত ৭টা পর্যন্ত খোলা থাকে (শুক্রবার সকাল ১১টা থেকে বিকাল ৫টা)। ব্যাচভেদে ক্লাসের সময় আলাদা — বিস্তারিত জানতে শাখায় যোগাযোগ করুন।</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>মডেল টেস্ট হয় কি?</summary>
+          <div class="faq-body">হ্যাঁ। প্রস্তুতির অংশ হিসেবে নিয়মিত মডেল টেস্ট ও ক্লাস পরীক্ষা হয় এবং প্রতিটি পরীক্ষার ফলাফল নিয়ে ক্লাসে বিস্তারিত সমাধান ও আলোচনা করা হয়।</div>
+        </details>
       </div>
     </div>
   </section>
@@ -751,6 +920,40 @@ def page_results():
     </div>
   </section>
 
+  <section class="section">
+    <div class="container split">
+      <div>
+        <div class="result-showcase reveal">
+          <img src="images/success.jpg" alt="UniAid শিক্ষার্থীদের সাফল্য উদযাপন">
+          <div class="rs-cap">
+            <h3>সাফল্য শুধু পরীক্ষার ফল নয়</h3>
+            <p>প্রতিটি শিক্ষার্থীর আত্মবিশ্বাস, নিয়মিত অনুশীলন আর সঠিক দিকনির্দেশনা — এই তিনটিই আমাদের কাছে সাফল্যের অঙ্গ।</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="achieve-grid">
+          <div class="achieve-card reveal">
+            <span class="achieve-icon">{I["book"]}</span>
+            <div><h3>সিলেবাসভিত্তিক ক্লাস</h3><p>প্রতিটি ইউনিটের সিলেবাস ও বিগত বছরের প্রশ্ন বিশ্লেষণ করে ক্লাস পরিচালিত হয়।</p></div>
+          </div>
+          <div class="achieve-card reveal">
+            <span class="achieve-icon">{I["doc"]}</span>
+            <div><h3>নিয়মিত মডেল টেস্ট</h3><p>পরীক্ষার প্রকৃত পরিবেশে নিজেকে যাচাই করার সুযোগ পায় প্রতিটি শিক্ষার্থী।</p></div>
+          </div>
+          <div class="achieve-card reveal">
+            <span class="achieve-icon">{I["star"]}</span>
+            <div><h3>ফলাফল বিশ্লেষণ</h3><p>প্রতিটি টেস্টের ফলাফল নিয়ে আলোচনা, দুর্বলতা চিহ্নিত ও দ্রুত সমাধান।</p></div>
+          </div>
+          <div class="achieve-card reveal">
+            <span class="achieve-icon">{I["bulb"]}</span>
+            <div><h3>ভর্তি কাউন্সেলিং</h3><p>ইউনিট পছন্দ থেকে ফর্ম ফিলাপ — প্রতিটি ধাপে পাশে থাকে আমাদের শিক্ষকরা।</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section section-soft">
     <div class="container">
       <div class="result-note reveal">
@@ -784,6 +987,8 @@ def page_gallery():
         ("images/gallery-3.jpg", "গ্রুপ স্টাডি ও পড়াশোনার পরিবেশ"),
         ("images/gallery-4.jpg", "মডেল টেস্ট চলাকালীন"),
         ("images/gallery-5.jpg", "সাফল্যের আনন্দ ভাগাভাগি"),
+        ("images/gallery-6.jpg", "কোচিং সেন্টারের রিসেপশন"),
+        ("images/gallery-7.jpg", "ক্লাস টেস্টে মনোযোগী শিক্ষার্থী"),
         ("images/about.jpg", "শিক্ষক–শিক্ষার্থীর নিবিড় ক্লাস"),
     ]
     grid = ""
@@ -907,8 +1112,10 @@ PAGES = {
 }
 
 if __name__ == "__main__":
+    BASE_URL = "https://uniaid-sunamganj.vercel.app"
     for fname, (fn, title, desc) in PAGES.items():
-        html = head(title, desc) + fn()
+        canon = BASE_URL + ("/" if fname == "index.html" else "/" + fname)
+        html = head(title, desc, canon) + fn()
         path = os.path.join(BASE, fname)
         with open(path, "w", encoding="utf-8") as f:
             f.write(html)
