@@ -244,14 +244,23 @@
   var waFab = document.getElementById("waFab");
   var waPop = document.getElementById("waPop");
   var waPopClose = document.getElementById("waPopClose");
+  var aiW = document.getElementById("aiWidget");
+  var aiF = document.getElementById("aiFab");
+
   if (waFab && waPop) {
     waFab.addEventListener("click", function (e) {
       e.preventDefault();
+      /* close AI chat if open (they would overlap) */
+      if (aiW) aiW.classList.remove("open");
+      if (aiF) aiF.setAttribute("aria-expanded", "false");
       waPop.classList.toggle("open");
     });
     if (waPopClose) waPopClose.addEventListener("click", function () { waPop.classList.remove("open"); });
     document.addEventListener("click", function (e) {
       if (!waPop.contains(e.target) && !waFab.contains(e.target)) waPop.classList.remove("open");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") waPop.classList.remove("open");
     });
   }
 
@@ -398,6 +407,8 @@
     }
 
     function openWidget() {
+      /* close WA popup if open (they would overlap) */
+      if (waPop) waPop.classList.remove("open");
       WIDGET.classList.add("open");
       FAB.setAttribute("aria-expanded", "true");
       if (!greeted) {
