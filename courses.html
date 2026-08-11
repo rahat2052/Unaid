@@ -61,6 +61,9 @@
 /* ---------- 2. Reset & base ---------- */
 *,*::before,*::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; }
+/* Prevent horizontal swipe (right->left) from triggering browser back-nav
+   or overscroll glow ("white screen") on phones & touchpads */
+html, body { overscroll-behavior-x: none; }
 body {
   font-family: var(--font-bn);
   font-size: 16.5px;
@@ -68,6 +71,7 @@ body {
   color: var(--ink);
   background: var(--white);
   overflow-x: clip;
+  touch-action: pan-y;                 /* vertical scroll only — horizontal swipes do nothing */
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
@@ -473,7 +477,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ---------- 22. Testimonials ---------- */
 .testi-slider { max-width: 860px; margin: 0 auto; position: relative; }
 .testi-viewport { overflow: hidden; border-radius: var(--radius-lg); }
-.testi-track { display: flex; transition: transform .55s cubic-bezier(.65,0,.35,1); }
+.testi-track { display: flex; transition: transform .55s cubic-bezier(.65,0,.35,1); touch-action: pan-y; }
 .testi-slide { min-width: 100%; padding: 8px; }
 .testi-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 38px 34px; text-align: center; box-shadow: var(--shadow); }
 .testi-stars { color: var(--accent); font-size: 20px; letter-spacing: 4px; margin-bottom: 16px; }
@@ -671,8 +675,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     overflow-y: auto; overscroll-behavior: contain;
     visibility: hidden;               /* never visible unless .open */
   }
-  .main-nav.open { right: 0; visibility: visible; }
-  .main-nav a { padding: 13px 14px; font-size: 16.5px; border-radius: 10px; }
+  .main-nav.open { right: 0; visibility: visible; }  .main-nav a { padding: 13px 14px; font-size: 16.5px; border-radius: 10px; }
   .main-nav .nav-cta { margin: 14px 0 0; justify-content: center; }
   .split { grid-template-columns: 1fr; gap: 34px; }
   .split-img .img-badge { left: 12px; }
@@ -1388,14 +1391,23 @@ setTimeout(function () {
   var waFab = document.getElementById("waFab");
   var waPop = document.getElementById("waPop");
   var waPopClose = document.getElementById("waPopClose");
+  var aiW = document.getElementById("aiWidget");
+  var aiF = document.getElementById("aiFab");
+
   if (waFab && waPop) {
     waFab.addEventListener("click", function (e) {
       e.preventDefault();
+      /* close AI chat if open (they would overlap) */
+      if (aiW) aiW.classList.remove("open");
+      if (aiF) aiF.setAttribute("aria-expanded", "false");
       waPop.classList.toggle("open");
     });
     if (waPopClose) waPopClose.addEventListener("click", function () { waPop.classList.remove("open"); });
     document.addEventListener("click", function (e) {
       if (!waPop.contains(e.target) && !waFab.contains(e.target)) waPop.classList.remove("open");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") waPop.classList.remove("open");
     });
   }
 
@@ -1542,6 +1554,8 @@ setTimeout(function () {
     }
 
     function openWidget() {
+      /* close WA popup if open (they would overlap) */
+      if (waPop) waPop.classList.remove("open");
       WIDGET.classList.add("open");
       FAB.setAttribute("aria-expanded", "true");
       if (!greeted) {
