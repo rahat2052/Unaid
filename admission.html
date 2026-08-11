@@ -764,6 +764,62 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .ticker-track { animation-duration: 40s; }
 }
 
+/* ============================================================
+   32. Developer section (Rahat Ahmed)
+   ============================================================ */
+.dev-section {
+  background: linear-gradient(135deg, #0e1d4d, #142a66);
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 46px 0;
+}
+.dev-inner {
+  display: flex; align-items: center; gap: 30px; flex-wrap: wrap;
+  justify-content: space-between;
+}
+.dev-card { display: flex; align-items: center; gap: 20px; flex: 1 1 420px; }
+.dev-avatar {
+  width: 80px; height: 80px; border-radius: 22px; flex: none;
+  background: linear-gradient(135deg, var(--accent), #fbbf24);
+  color: var(--primary-deep); display: grid; place-items: center;
+  font-family: var(--font-en); font-weight: 800; font-size: 34px;
+  box-shadow: 0 10px 26px rgba(245,158,11,.35);
+  border: 3px solid rgba(255,255,255,.15);
+}
+.dev-info .dev-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  color: #fde68a; font-size: 11.5px; font-weight: 800; letter-spacing: 1px;
+  padding: 3px 12px; border-radius: 999px; margin-bottom: 8px;
+}
+.dev-info h3 { color: #fff; font-size: 21px; margin-bottom: 4px; }
+.dev-info p { color: #c3cee8; font-size: 14px; max-width: 520px; }
+.dev-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.dev-chip {
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+  color: #dbe3f5; font-size: 12px; font-weight: 600;
+  padding: 4px 12px; border-radius: 999px;
+}
+.dev-cta { display: flex; flex-direction: column; gap: 12px; align-items: flex-end; flex: none; }
+.dev-cta .btn { white-space: nowrap; }
+.dev-note { font-size: 12.5px; color: #8fa0c8; text-align: right; line-height: 1.6; }
+.dev-note a { color: #fde68a; }
+.dev-note a:hover { text-decoration: underline; }
+@media (max-width: 720px) {
+  .dev-inner { flex-direction: column; align-items: stretch; text-align: center; }
+  .dev-card { flex-direction: column; align-items: center; gap: 14px; }
+  .dev-info p { margin-inline: auto; }
+  .dev-chips { justify-content: center; }
+  .dev-cta { align-items: center; }
+  .dev-note { text-align: center; }
+}
+
+/* ---------- 33. Small fixes ---------- */
+@media (max-width: 920px) {
+  /* keep testimonial arrows usable but inside the viewport */
+  .testi-prev { left: 2px; }
+  .testi-next { right: 2px; }
+}
+
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
@@ -989,6 +1045,29 @@ setTimeout(function () {
         <tr data-day="sunday"><td>রবিবার</td><td>সকাল ৯টা – রাত ৭টা</td></tr>
         
         </table>
+      </div>
+    </div>
+    <div class="dev-section">
+      <div class="container dev-inner">
+        <div class="dev-card">
+          <span class="dev-avatar">R</span>
+          <div class="dev-info">
+            <span class="dev-badge">👨‍💻 ওয়েব ডেভেলপার</span>
+            <h3>Rahat Ahmed</h3>
+            <p>এই ওয়েবসাইটটি ডিজাইন ও ডেভেলপ করেছেন Rahat Ahmed — মোবাইল-ফ্রেন্ডলি, দ্রুত ও আধুনিক ওয়েবসাইট তৈরিতে আগ্রহী পেশাদার ওয়েব ডেভেলপার।</p>
+            <div class="dev-chips">
+              <span class="dev-chip">ওয়েব ডিজাইন</span>
+              <span class="dev-chip">ওয়েব ডেভেলপমেন্ট</span>
+              <span class="dev-chip">রেসপন্সিভ ডিজাইন</span>
+              <span class="dev-chip">ই-কমার্স</span>
+              <span class="dev-chip">SEO</span>
+            </div>
+          </div>
+        </div>
+        <div class="dev-cta">
+          <a class="btn btn-accent btn-sm" href="https://www.rahatahmed.site" target="_blank" rel="noopener">🌐 www.rahatahmed.site</a>
+          <span class="dev-note">আপনার নিজের ওয়েবসাইট দরকার?<br><a href="https://www.rahatahmed.site" target="_blank" rel="noopener">পোর্টফোলিও ভিজিট করুন →</a></span>
+        </div>
       </div>
     </div>
     <div class="footer-bottom">

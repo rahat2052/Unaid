@@ -242,6 +242,29 @@ def footer():
         </table>
       </div>
     </div>
+    <div class="dev-section">
+      <div class="container dev-inner">
+        <div class="dev-card">
+          <span class="dev-avatar">R</span>
+          <div class="dev-info">
+            <span class="dev-badge">👨‍💻 ওয়েব ডেভেলপার</span>
+            <h3>Rahat Ahmed</h3>
+            <p>এই ওয়েবসাইটটি ডিজাইন ও ডেভেলপ করেছেন Rahat Ahmed — মোবাইল-ফ্রেন্ডলি, দ্রুত ও আধুনিক ওয়েবসাইট তৈরিতে আগ্রহী পেশাদার ওয়েব ডেভেলপার।</p>
+            <div class="dev-chips">
+              <span class="dev-chip">ওয়েব ডিজাইন</span>
+              <span class="dev-chip">ওয়েব ডেভেলপমেন্ট</span>
+              <span class="dev-chip">রেসপন্সিভ ডিজাইন</span>
+              <span class="dev-chip">ই-কমার্স</span>
+              <span class="dev-chip">SEO</span>
+            </div>
+          </div>
+        </div>
+        <div class="dev-cta">
+          <a class="btn btn-accent btn-sm" href="https://www.rahatahmed.site" target="_blank" rel="noopener">🌐 www.rahatahmed.site</a>
+          <span class="dev-note">আপনার নিজের ওয়েবসাইট দরকার?<br><a href="https://www.rahatahmed.site" target="_blank" rel="noopener">পোর্টফোলিও ভিজিট করুন →</a></span>
+        </div>
+      </div>
+    </div>
     <div class="footer-bottom">
       © <span id="year">2026</span> UniAid Coaching Center, Sunamganj Branch — সর্বস্বত্ব সংরক্ষিত।
       <span class="credit">এই ওয়েবসাইটটি তৈরি করেছেন <a href="https://www.rahatahmed.site" target="_blank" rel="noopener"><strong>Rahat Ahmed</strong></a> <span class="heart">♥</span> — <a href="https://www.rahatahmed.site" target="_blank" rel="noopener">www.rahatahmed.site</a></span>
