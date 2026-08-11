@@ -820,6 +820,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .testi-next { right: 2px; }
 }
 
+/* ---------- 34. Developer avatar photo ---------- */
+.dev-avatar {
+  width: 84px; height: 84px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #fbbf24);
+  padding: 3px;                                /* golden ring */
+  box-shadow: 0 10px 26px rgba(245,158,11,.35);
+}
+.dev-avatar img {
+  width: 100%; height: 100%; border-radius: 50%;
+  object-fit: cover; display: block;
+  border: 2px solid #fff;
+}
+@media (max-width: 720px) {
+  .dev-avatar { width: 92px; height: 92px; }
+}
+
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
@@ -1087,7 +1103,7 @@ setTimeout(function () {
     <div class="dev-section">
       <div class="container dev-inner">
         <div class="dev-card">
-          <span class="dev-avatar">R</span>
+          <span class="dev-avatar"><img src="images/rahat-profile.jpg" alt="Rahat Ahmed — ওয়েব ডেভেলপারের প্রোফাইল ছবি" width="84" height="84" loading="lazy"></span>
           <div class="dev-info">
             <span class="dev-badge">👨‍💻 ওয়েব ডেভেলপার</span>
             <h3>Rahat Ahmed</h3>

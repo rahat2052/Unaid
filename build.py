@@ -245,7 +245,7 @@ def footer():
     <div class="dev-section">
       <div class="container dev-inner">
         <div class="dev-card">
-          <span class="dev-avatar">R</span>
+          <span class="dev-avatar"><img src="images/rahat-profile.jpg" alt="Rahat Ahmed — ওয়েব ডেভেলপারের প্রোফাইল ছবি" width="84" height="84" loading="lazy"></span>
           <div class="dev-info">
             <span class="dev-badge">👨‍💻 ওয়েব ডেভেলপার</span>
             <h3>Rahat Ahmed</h3>
