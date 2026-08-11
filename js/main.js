@@ -39,6 +39,10 @@
   var navToggle = document.getElementById("navToggle");
   var mainNav = document.getElementById("mainNav");
 
+  /* Safety: never start with the drawer open */
+  if (mainNav) mainNav.classList.remove("open");
+  if (navToggle) navToggle.classList.remove("open");
+
   function closeNav() {
     if (!mainNav || !navToggle) return;
     mainNav.classList.remove("open");
