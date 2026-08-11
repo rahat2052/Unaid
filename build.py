@@ -17,7 +17,6 @@ def _read(p):
 
 CSS_INLINE = _read("css/style.css")
 JS_MAIN = _read("js/main.js")
-JS_AI = _read("js/ai.js")
 
 # ---------------------------------------------------------------- icons
 I = {
@@ -130,7 +129,8 @@ def head(title, desc, canonical, og_image="images/og-image.jpg"):
 <script>document.documentElement.classList.add('js');</script>
 {jsonld}
 </head>
-<body>"""
+<body>
+<a class="skip-link" href="#mainContent">প্রধান কনটেন্টে যান</a>"""
 
 
 def topbar():
@@ -319,7 +319,6 @@ def footer():
 
 <script>
 {JS_MAIN}
-{JS_AI}
 </script>
 </body>
 </html>"""
@@ -421,7 +420,7 @@ def page_index():
     hours_short = "সোম–বৃহস্পতি ও শনি–রবি: সকাল ৯টা – রাত ৭টা<br>শুক্রবার: সকাল ১১টা – বিকাল ৫টা"
     return f"""{topbar()}{header("index.html")}
 
-<main>
+<main id="mainContent">
   <section class="hero">
     <div class="hero-bg" style="background-image:url('images/hero.jpg')"></div>
     <div class="hero-orb orb-1"></div>
@@ -679,7 +678,7 @@ def page_about():
     )
     return f"""{topbar()}{header("about.html")}
 
-<main>
+<main id="mainContent">
   {page_hero("আমাদের সম্পর্কে", "UniAid Coaching Center-এর সুনামগঞ্জ শাখা — শিক্ষার্থীদের ভর্তি পরীক্ষার প্রস্তুতির বিশ্বস্ত ঠিকানা।")}
 
   <section class="section">
@@ -819,7 +818,7 @@ def page_courses():
         """
     return f"""{topbar()}{header("courses.html")}
 
-<main>
+<main id="mainContent">
   {page_hero("কোর্সসমূহ", "বিজ্ঞান, মানবিক, বাণিজ্য ইউনিটসহ মেডিকেল, ইঞ্জিনিয়ারিং ও GST ক্লাস্টারের ভর্তি প্রস্তুতি — সব এক ছাদের নিচে।")}
 
   <section class="section">
@@ -885,7 +884,7 @@ def page_admission():
     opts = "".join(f"<option value='{c}'>{c}</option>" for c in course_options)
     return f"""{topbar()}{header("admission.html")}
 
-<main>
+<main id="mainContent">
   {page_hero("ভর্তি", "অনলাইন ফরম পূরণ করুন বা সরাসরি কল করে ভর্তি নিশ্চিত করুন — আমরা আপনার পাশে আছি।")}
 
   <section class="section">
@@ -961,7 +960,7 @@ def page_results():
         """
     return f"""{topbar()}{header("results.html")}
 
-<main>
+<main id="mainContent">
   {page_hero("সাফল্য ও অর্জন", "সঠিক প্রস্তুতিই সাফল্যের চাবিকাঠি — UniAid সুনামগঞ্জ শাখায় সেটাই নিশ্চিত করার চেষ্টা করা হয়।")}
 
   <section class="section">
@@ -1058,7 +1057,7 @@ def page_gallery():
         """
     return f"""{topbar()}{header("gallery.html")}
 
-<main>
+<main id="mainContent">
   {page_hero("গ্যালারি", "ক্লাসরুম, সেমিনার, মডেল টেস্ট ও শিক্ষার্থীদের নানা মুহূর্তের কিছু ছবি।")}
 
   <section class="section">
@@ -1087,7 +1086,7 @@ def page_contact():
         hours_rows += f'<tr data-day="{DAY_KEYS[i]}"><td>{day}</td><td>{hrs}</td></tr>\n          '
     return f"""{topbar()}{header("contact.html")}
 
-<main>
+<main id="mainContent">
   {page_hero("যোগাযোগ", "ঠিকানা, ফোন, খোলার সময় ও ম্যাপ — যেকোনো প্রয়োজনে আমাদের খুঁজে নিন।")}
 
   <section class="section">
@@ -1144,7 +1143,7 @@ def page_contact():
 def page_404():
     return f"""{topbar()}{header("")}
 
-<main>
+<main id="mainContent">
   <section class="notfound container">
     <div class="big">404</div>
     <h1>পেজটি পাওয়া যায়নি</h1>
